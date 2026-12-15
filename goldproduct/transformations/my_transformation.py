@@ -19,10 +19,10 @@ def DimProduct_view():
             df = spark.readStream.table("DimProducts_stage")
             return df
 
-dlt.create_streaming_table("DimProduct")
+dlt.create_streaming_table("DimProducts")
 
 dlt.apply_changes(
-            target = "DimProduct",
+            target = "DimProducts",
             source = "DimProduct_view",
             keys = ["product_id"],
             sequence_by = "product_id",
